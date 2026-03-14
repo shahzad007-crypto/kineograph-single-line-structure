@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data Mastery: Single Line Trend Edition</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #020617; 
+            color: #f8fafc;
+        }
+
+        .instructional-text {
+            font-size: 32px;
+            font-weight: 800;
+            line-height: 1.2;
+            color: #fbbf24; /* Amber */
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+        }
+
+        .challenge-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            margin-bottom: 10rem;
+            align-items: start;
+        }
+
+        @media (max-width: 1280px) {
+            .challenge-container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .window-box {
+            background-color: #0f172a; 
+            border: 2px solid #1e293b;
+            border-radius: 2rem;
+            padding: 2.5rem;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            min-height: 700px;
+            display: flex;
+            flex-direction: column;
+            transition: all 0.4s ease;
+        }
+
+        .input-box {
+            width: 100%;
+            padding: 1.5rem;
+            background-color: #1e293b;
+            border: 4px solid #334155;
+            border-radius: 1.25rem;
+            outline: none;
+            transition: all 0.3s ease;
+            font-weight: 700;
+            font-size: 1.1rem;
+            color: #ffffff;
+        }
+
+        .input-box.wrong {
+            border-color: #ef4444 !important;
+            background-color: #450a0a !important;
+            color: #fca5a5 !important;
+        }
+
+        .input-box.correct {
+            border-color: #10b981 !important;
+            background-color: #064e3b !important;
+            color: #d1fae5 !important;
+        }
+
+        .input-box:read-only {
+            cursor: not-allowed;
+            opacity: 0.8;
+        }
+
+        .functions-window {
+            visibility: hidden;
+            opacity: 0;
+            transform: scale(0.95);
+            pointer-events: none;
+        }
+
+        .functions-window.unlocked {
+            visibility: visible;
+            opacity: 1;
+            transform: scale(1);
+            pointer-events: auto;
+        }
+
+        .option-card {
+            cursor: pointer;
+            transition: all 0.2s ease;
+            border: 2px solid #334155;
+            background-color: #1e293b;
+            color: #cbd5e1;
+        }
+
+        .option-card:hover {
+            border-color: #fbbf24;
+            background-color: #334155;
+        }
+
+        .option-card.selected {
+            border-color: #fbbf24;
+            background-color: #451a03;
+            color: #fbbf24;
+        }
+
+        .option-card.result-correct { background-color: #064e3b !important; border-color: #10b981 !important; color: #fff !important; }
+        .option-card.result-wrong { background-color: #7f1d1d !important; border-color: #ef4444 !important; color: #fff !important; }
+        .option-card.result-missed { border: 3px dashed #10b981 !important; background-color: #022c22 !important; }
+
+        .btn-primary {
+            background-color: #3b82f6;
+            color: white;
+            font-weight: 800;
+            padding: 1.25rem;
+            border-radius: 1.25rem;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+        }
+
+        .btn-amber {
+            background-color: #fbbf24;
+            color: #000;
+            font-weight: 800;
+            padding: 1.25rem;
+            border-radius: 1.25rem;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+        }
+
+        .axis-text { font-size: 11px; font-weight: 800; fill: #94a3b8; }
+        .grid-line { stroke: #1e293b; stroke-width: 1; }
+        .saved-badge { display: inline-flex; padding: 0.4rem 1rem; background-color: #fbbf24; color: #000; border-radius: 9999px; font-size: 0.8rem; font-weight: 900; margin-bottom: 0.75rem; }
+    </style>
+</head>
+<body class="py-16 px-6 md:px-16">
+
+    <div class="max-w-[1600px] mx-auto">
+        <!-- User Attribution Resource Header -->
+        <div class="flex justify-center mb-10">
+            <div class="bg-indigo-950/40 border border-indigo-500/30 px-6 py-3 rounded-2xl flex items-center gap-4">
+                <div class="w-3 h-3 rounded-full bg-amber-400 animate-pulse"></div>
+                <span class="text-indigo-200 font-black text-sm tracking-widest uppercase italic">
+                    Resource: Muhammad shahzad_utas_Ge3 _2025-2026 sem-2
+                </span>
+            </div>
+        </div>
+
+        <header class="text-center mb-24">
+            <h1 class="text-7xl font-black text-white mb-6 italic tracking-tighter uppercase">Trend Analysis <span class="text-amber-400">Mastery</span></h1>
+            <p class="text-slate-400 text-xl max-w-3xl mx-auto font-medium">Stage 1: Submit Response | Stage 2: Identify Structural Functions</p>
+        </header>
+
+        <div id="master-container" class="space-y-32">
+            <!-- Content Injected via Script -->
+        </div>
+    </div>
+
+    <script>
+        const trendChallenges = [
+            {
+                id: "const_rise",
+                subject: "User Base",
+                start: 10, end: 90, unit: "m",
+                xAxis: "2015 - 2025", yAxis: "Users (m)",
+                points: "M 0 170 L 300 30",
+                validate: /(increased|rose|climbed) (constantly|steadily|continuously)/i,
+                options: [
+                    { text: "The user base increased constantly from 10m to 90m.", correct: true },
+                    { text: "There was a constant rise in user numbers.", correct: true },
+                    { text: "The number of users rose steady to 90m.", correct: false },
+                    { text: "A steady growth from 10m to 90m was observed.", correct: true }
+                ]
+            },
+            {
+                id: "slow_inc",
+                subject: "Production Rate",
+                start: 40, end: 55, unit: "%",
+                xAxis: "Shift Hours", yAxis: "Efficiency (%)",
+                points: "M 0 120 L 75 115 L 150 110 L 225 102 L 300 95",
+                validate: /(increased|rose|grew) (slowly|gradually|slightly)/i,
+                options: [
+                    { text: "The production rate increased slowly from 40% to 55%.", correct: true },
+                    { text: "There was a slight rise in efficiency.", correct: true },
+                    { text: "The rate grew gradual over the shift.", correct: false },
+                    { text: "Efficiency rose by 15% gradually.", correct: true }
+                ]
+            },
+            {
+                id: "stable1",
+                subject: "Water Levels",
+                start: 60, end: 60, unit: "cm",
+                xAxis: "Dry Season", yAxis: "Level (cm)",
+                points: "M 0 80 L 300 80",
+                validate: /(remained|stayed) (stable|constant|steady|unchanged)/i,
+                options: [
+                    { text: "Water levels remained stable at 60cm.", correct: true },
+                    { text: "The level stayed constant throughout the dry season.", correct: true },
+                    { text: "There was no change in water levels.", correct: true },
+                    { text: "Levels was stable at 60cm.", correct: false }
+                ]
+            },
+            {
+                id: "fluctuated",
+                subject: "Stock Price",
+                start: 50, end: 52, unit: "$",
+                xAxis: "Trading Day", yAxis: "Price ($)",
+                points: "M 0 100 L 40 140 L 80 60 L 120 150 L 160 40 L 200 160 L 240 30 L 300 95",
+                validate: /(fluctuated|varied) (wildly|significantly)/i,
+                options: [
+                    { text: "The stock price fluctuated wildly during the day.", correct: true },
+                    { text: "Significant fluctuations were seen between $50 and $52.", correct: true },
+                    { text: "The price was fluctuate dramatically.", correct: false },
+                    { text: "A period of volatility was recorded in the stock price.", correct: true }
+                ]
+            },
+            {
+                id: "sharp_rise",
+                subject: "Gold Demand",
+                start: 10, end: 100, unit: "t",
+                xAxis: "Oct - Dec", yAxis: "Demand (t)",
+                points: "M 0 170 L 100 165 L 180 140 L 250 80 L 300 20",
+                validate: /(rose|increased|climbed|soared) (sharply|dramatically|significantly)/i,
+                options: [
+                    { text: "Gold demand rose sharply from 10t to 100t.", correct: true },
+                    { text: "There was a dramatic rise in demand at the end of the year.", correct: true },
+                    { text: "Demand soared dramatic to 100t.", correct: false },
+                    { text: "A significant increase was seen in demand levels.", correct: true }
+                ]
+            },
+            {
+                id: "peak",
+                subject: "Traffic Volume",
+                start: 20, peak: 150, end: 80, unit: "k",
+                xAxis: "Rush Hour", yAxis: "Vehicles",
+                points: "M 0 150 L 100 100 L 150 20 L 200 80 L 300 100",
+                validate: /(reached|hit|attained) a (peak|high)|peaked at/i,
+                options: [
+                    { text: "Traffic volume reached a peak of 150k vehicles.", correct: true },
+                    { text: "Volume peaked at 150k before declining.", correct: true },
+                    { text: "There was a peak in traffic at 150k.", correct: true },
+                    { text: "The volume peak at 150k.", correct: false }
+                ]
+            },
+            {
+                id: "const_fall",
+                subject: "Local Revenue",
+                start: 90, end: 10, unit: "$",
+                xAxis: "2010 - 2020", yAxis: "Revenue ($)",
+                points: "M 0 30 L 300 170",
+                validate: /(fell|decreased|dropped) (constantly|steadily|continuously)/i,
+                options: [
+                    { text: "Local revenue fell constantly from $90 to $10.", correct: true },
+                    { text: "There was a constant fall in income.", correct: true },
+                    { text: "Revenue dropped steady to $10.", correct: false },
+                    { text: "A steady decline was observed over the decade.", correct: true }
+                ]
+            },
+            {
+                id: "slow_fall",
+                subject: "Birth Rate",
+                start: 70, end: 55, unit: "pts",
+                xAxis: "2000 - 2010", yAxis: "Index",
+                points: "M 0 60 L 75 65 L 150 72 L 225 80 L 300 88",
+                validate: /(fell|decreased|dropped|declined) (slowly|gradually|slightly)/i,
+                options: [
+                    { text: "The birth rate fell slowly from 70 to 55 points.", correct: true },
+                    { text: "There was a gradual decline in the rate.", correct: true },
+                    { text: "The rate fell slight during the period.", correct: false },
+                    { text: "A slow drop was recorded in the index.", correct: true }
+                ]
+            },
+            {
+                id: "stable2",
+                subject: "Room Temperature",
+                start: 22, end: 22, unit: "°C",
+                xAxis: "Evening", yAxis: "Temp (°C)",
+                points: "M 0 110 L 300 110",
+                validate: /(remained|stayed) (stable|constant|steady|unchanged)/i,
+                options: [
+                    { text: "Room temperature remained stable at 22°C.", correct: true },
+                    { text: "The temperature stayed constant throughout the evening.", correct: true },
+                    { text: "The temp was stable at 22°C.", correct: false }
+                ]
+            },
+            {
+                id: "dip",
+                subject: "Tourist Arrivals",
+                start: 100, dip: 20, end: 110, unit: "k",
+                xAxis: "Annual Cycle", yAxis: "Arrivals",
+                points: "M 0 40 L 100 80 L 150 160 L 200 70 L 300 35",
+                validate: /(hit|reached) a (low|bottom|dip)|dipped to/i,
+                options: [
+                    { text: "Tourist arrivals hit a low of 20k mid-year.", correct: true },
+                    { text: "Arrivals dipped to 20k before recovering.", correct: true },
+                    { text: "There was a dip in arrivals at 20k.", correct: true },
+                    { text: "Arrivals reached a dramatically low.", correct: false }
+                ]
+            },
+            {
+                id: "sharp_fall",
+                subject: "Oil Exports",
+                start: 100, end: 5, unit: "bpd",
+                xAxis: "Strike Action", yAxis: "Volume",
+                points: "M 0 20 L 80 30 L 150 60 L 220 140 L 300 180",
+                validate: /(fell|dropped|decreased|plunged|plummeted) (sharply|dramatically|significantly)/i,
+                options: [
+                    { text: "Oil exports plunged dramatically from 100 to 5 bpd.", correct: true },
+                    { text: "There was a sharp fall in export volume.", correct: true },
+                    { text: "Exports plummeted sharp to 5 bpd.", correct: false },
+                    { text: "A dramatic decrease in volume occurred during the strike.", correct: true }
+                ]
+            }
+        ];
+
+        let selectedPatterns = {};
+
+        function unlockPatterns(id) {
+            const input = document.getElementById(`input-${id}`);
+            const funcWindow = document.getElementById(`func-${id}`);
+            const savedResArea = document.getElementById(`saved-res-${id}`);
+            const challenge = trendChallenges.find(c => c.id === id);
+            const val = input.value.trim();
+            
+            const hasKeywords = challenge.validate.test(val);
+            const hasData = val.includes(String(challenge.start)) && (challenge.end ? val.includes(String(challenge.end)) : true);
+            const isCorrect = hasKeywords && hasData;
+            
+            input.classList.add(isCorrect ? 'correct' : 'wrong');
+            input.readOnly = true;
+            savedResArea.textContent = val || "[Empty submission]";
+            funcWindow.classList.add('unlocked');
+        }
+
+        function toggleOption(id, index) {
+            if (!selectedPatterns[id]) selectedPatterns[id] = new Set();
+            const card = document.getElementById(`opt-${id}-${index}`);
+            if (selectedPatterns[id].has(index)) {
+                selectedPatterns[id].delete(index);
+                card.classList.remove('selected');
+            } else {
+                selectedPatterns[id].add(index);
+                card.classList.add('selected');
+            }
+        }
+
+        function verifySelections(id) {
+            const challenge = trendChallenges.find(c => c.id === id);
+            const selections = selectedPatterns[id] || new Set();
+            const resMsg = document.getElementById(`res-${id}`);
+            let missed = 0; let wrong = 0;
+
+            challenge.options.forEach((opt, idx) => {
+                const card = document.getElementById(`opt-${id}-${idx}`);
+                card.classList.remove('selected');
+                if (opt.correct) {
+                    if (selections.has(idx)) card.classList.add('result-correct');
+                    else { card.classList.add('result-missed'); missed++; }
+                } else {
+                    if (selections.has(idx)) { card.classList.add('result-wrong'); wrong++; }
+                }
+            });
+
+            resMsg.innerHTML = `<span class="${missed + wrong === 0 ? 'text-emerald-400' : 'text-rose-400'} font-black text-lg">
+                ${missed + wrong === 0 ? '✓ VERIFIED: EXCELLENT' : `! VERIFIED: ${missed} MISSED, ${wrong} ERROR`}
+            </span>`;
+        }
+
+        function render() {
+            const container = document.getElementById('master-container');
+            container.innerHTML = trendChallenges.map(item => `
+                <div class="challenge-container">
+                    <div class="window-box">
+                        <div class="mb-10">
+                            <h2 class="text-4xl font-black text-white italic tracking-tighter mb-4 uppercase">${item.subject}</h2>
+                            <p class="instructional-text">STAGE 1: DESCRIBE THE DATA</p>
+                        </div>
+                        
+                        <div class="bg-slate-950 rounded-[2.5rem] p-10 mb-10 border border-slate-800 shadow-inner relative overflow-hidden">
+                            <svg width="100%" height="260" viewBox="-50 -30 400 260" class="overflow-visible">
+                                <!-- Grid -->
+                                <line class="grid-line" x1="0" y1="0" x2="300" y2="0" />
+                                <line class="grid-line" x1="0" y1="45" x2="300" y2="45" />
+                                <line class="grid-line" x1="0" y1="90" x2="300" y2="90" />
+                                <line class="grid-line" x1="0" y1="135" x2="300" y2="135" />
+                                
+                                <line x1="0" y1="180" x2="320" y2="180" stroke="#475569" stroke-width="3" />
+                                <line x1="0" y1="-20" x2="0" y2="180" stroke="#475569" stroke-width="3" />
+                                
+                                <text x="150" y="225" class="axis-text" text-anchor="middle">${item.xAxis}</text>
+                                <text x="-45" y="80" class="axis-text" transform="rotate(-90, -45, 80)" text-anchor="middle">${item.yAxis}</text>
+
+                                <path d="${item.points}" fill="none" stroke="#60a5fa" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" />
+                                
+                                <circle cx="0" cy="${item.points.split(' ')[2]}" r="8" fill="#fbbf24" />
+                                <text x="-10" y="${item.points.split(' ')[2]}" font-size="14" font-weight="900" fill="#fbbf24" text-anchor="end">START: ${item.start}${item.unit}</text>
+                                
+                                <circle cx="300" cy="${item.points.split(' ').pop()}" r="8" fill="#fbbf24" />
+                                <text x="310" y="${item.points.split(' ').pop()}" font-size="14" font-weight="900" fill="#fbbf24">END: ${item.end}${item.unit}</text>
+                                
+                                ${item.peak ? `<circle cx="150" cy="20" r="8" fill="#fbbf24" /><text x="150" y="10" font-size="14" font-weight="900" fill="#fbbf24" text-anchor="middle">PEAK: ${item.peak}${item.unit}</text>` : ''}
+                                ${item.dip ? `<circle cx="150" cy="160" r="8" fill="#fbbf24" /><text x="150" y="185" font-size="14" font-weight="900" fill="#fbbf24" text-anchor="middle">DIP: ${item.dip}${item.unit}</text>` : ''}
+                            </svg>
+                        </div>
+
+                        <div class="mt-auto">
+                            <label class="block text-sm font-black text-slate-500 uppercase tracking-widest mb-4">YOUR RESPONSE</label>
+                            <input id="input-${item.id}" type="text" placeholder="DESCRIBE THE TREND..." class="input-box">
+                            <button onclick="unlockPatterns('${item.id}')" class="mt-6 w-full btn-primary">
+                                LOCK & SHOW PATTERNS
+                            </button>
+                        </div>
+                    </div>
+
+                    <div id="func-${item.id}" class="window-box functions-window">
+                        <div class="mb-10">
+                            <h3 class="text-4xl font-black text-white italic tracking-tighter mb-4 uppercase">Grammar Lab</h3>
+                            <p class="instructional-text">STAGE 2: IDENTIFY FUNCTIONS</p>
+                        </div>
+
+                        <div class="mb-10 p-6 bg-slate-950 border border-slate-800 rounded-2xl">
+                            <div class="saved-badge">RECORDED RESPONSE</div>
+                            <p id="saved-res-${item.id}" class="text-xl font-bold text-white italic"></p>
+                        </div>
+
+                        <div class="space-y-4 flex-grow overflow-y-auto pr-4 max-h-[350px] mb-10 custom-scrollbar">
+                            ${item.options.map((opt, idx) => `
+                                <div id="opt-${item.id}-${idx}" onclick="toggleOption('${item.id}', ${idx})" 
+                                     class="option-card p-5 rounded-2xl text-lg font-bold shadow-lg">
+                                    ${opt.text}
+                                </div>
+                            `).join('')}
+                        </div>
+
+                        <div class="mt-auto pt-8 border-t border-slate-800">
+                            <div id="res-${item.id}" class="mb-6 h-8"></div>
+                            <button onclick="verifySelections('${item.id}')" class="w-full btn-amber">
+                                VERIFY SELECTIONS
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        window.onload = render;
+    </script>
+</body>
+</html>
